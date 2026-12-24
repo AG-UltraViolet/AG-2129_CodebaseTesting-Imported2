@@ -1,0 +1,149 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.server.launchMode": "Standard",
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "bin/": true,
+    "**/.classpath": true,
+    "**/.project": true,
+    "**/.settings": true,
+    "**/.factorypath": true,
+    "**/*~": true
+  },
+  "java.test.config": [
+    {
+      "name": "WPIlibUnitTests",
+      "workingDirectory": "${workspaceFolder}/build/jni/release",
+      "vmargs": [
+        "-Djava.library.path=${workspaceFolder}/build/jni/release"
+      ],
+      "env": {
+        "LD_LIBRARY_PATH": "${workspaceFolder}/build/jni/release",
+        "DYLD_LIBRARY_PATH": "${workspaceFolder}/build/jni/release"
+      }
+    }
+  ],
+  "java.test.defaultConfig": "WPIlibUnitTests",
+  "java.import.gradle.annotationProcessing.enabled": false,
+  "java.completion.favoriteStaticMembers": [
+    "org.junit.Assert.*",
+    "org.junit.Assume.*",
+    "org.junit.jupiter.api.Assertions.*",
+    "org.junit.jupiter.api.Assumptions.*",
+    "org.junit.jupiter.api.DynamicContainer.*",
+    "org.junit.jupiter.api.DynamicTest.*",
+    "org.mockito.Mockito.*",
+    "org.mockito.ArgumentMatchers.*",
+    "org.mockito.Answers.*",
+    "org.wpilib.units.Units.*"
+  ],
+  "java.completion.filteredTypes": [
+    "java.awt.*",
+    "com.sun.*",
+    "sun.*",
+    "jdk.*",
+    "org.graalvm.*",
+    "io.micrometer.shaded.*",
+    "java.beans.*",
+    "java.util.Base64.*",
+    "java.util.Timer",
+    "java.sql.*",
+    "javax.swing.*",
+    "javax.management.*",
+    "javax.smartcardio.*",
+    "org.wpilib.math.proto.*",
+    "org.wpilib.math.**.proto.*",
+    "org.wpilib.math.**.struct.*"
+  ],
+  "java.debug.settings.enableRunDebugCodeLens": false,
+  "java.dependency.enableDependencyCheckup": false,
+
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.guides.indentation": true,
+  "editor.guides.highlightActiveIndentation": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.renderWhitespace": "boundary",
+
+  "workbench.colorCustomizations": {
+    "editor.background": "#07070c",
+    "editor.foreground": "#d6deff",
+    "sideBar.background": "#050509",
+    "sideBar.foreground": "#a5b4fc",
+    "activityBar.background": "#040407",
+    "activityBar.foreground": "#a855f7",
+    "activityBarBadge.background": "#3b82f6",
+    "activityBarBadge.foreground": "#ffffff",
+    "titleBar.activeBackground": "#050509",
+    "titleBar.activeForeground": "#c084fc",
+    "statusBar.background": "#0f0c24",
+    "statusBar.foreground": "#60a5fa",
+    "tab.activeBackground": "#110e26",
+    "tab.activeForeground": "#ffffff",
+    "tab.activeBorderTop": "#9333ea",
+    "tab.inactiveBackground": "#050509",
+    "editorCursor.foreground": "#ff79c6",
+    "editor.selectionBackground": "#3b82f644",
+    "editor.lineHighlightBackground": "#0f0d21",
+    "editorLineNumber.foreground": "#4c4675",
+    "editorLineNumber.activeForeground": "#c084fc",
+
+    "editorIndentGuide.background1": "#2e2654",
+    "editorIndentGuide.activeBackground1": "#2be4dc",
+    "editorIndentGuide.background2": "#1e294b",
+    "editorIndentGuide.activeBackground2": "#50fa7b",
+    "editorIndentGuide.background3": "#3b1d5e",
+    "editorIndentGuide.activeBackground3": "#ff79c6",
+
+    "editorBracketHighlight.foreground1": "#60a5fa",
+    "editorBracketHighlight.foreground2": "#c084fc",
+    "editorBracketHighlight.foreground3": "#2be4dc",
+    "editorBracketHighlight.foreground4": "#ff79c6",
+
+    "editorError.foreground": "#ff3333",
+    "editorError.border": "#ff333388",
+    "list.errorForeground": "#ff4d4d",
+    "problemsErrorIcon.foreground": "#ff3333",
+    "minimap.errorHighlight": "#ff3333",
+    "editorOverviewRuler.errorForeground": "#ff3333"
+  },
+  "editor.tokenColorCustomizations": {
+    "comments": "#565f89",
+    "keywords": "#c084fc",
+    "types": "#60a5fa",
+    "functions": "#38bdf8",
+    "variables": "#d6deff",
+    "strings": "#50fa7b",
+    "numbers": "#2be4dc",
+    "textMateRules": [
+      {
+        "scope": [
+          "storage.modifier",
+          "keyword.control",
+          "meta.annotation",
+          "storage.type.annotation"
+        ],
+        "settings": {
+          "foreground": "#ff79c6"
+        }
+      },
+      {
+        "scope": [
+          "constant.language",
+          "variable.other.constant",
+          "entity.name.type.enum"
+        ],
+        "settings": {
+          "foreground": "#ffffff"
+        }
+      }
+    ]
+  }
+}

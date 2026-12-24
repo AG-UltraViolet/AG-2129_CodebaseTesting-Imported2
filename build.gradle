@@ -1,0 +1,108 @@
+// build.gradle
+plugins {
+    id "java"
+    id "application"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+def ROBOT_MAIN_CLASS = "com.swrobotics.robot.Main"
+
+// NOTE: Every JSON in vendordeps/ MUST declare a 2027 "wpilibVersion"
+// (e.g. "2027.1-1.0-beta"). Move PathplannerLib-2026.1.2.json, WPILibNewCommands.json,
+// and any 2026 Phoenix 6 JSON out of vendordeps/ until 2027-compatible versions are released.
+
+deploy {
+    targets {
+        systemcore(getTargetTypeClass('Systemcore')) {
+            team = project.wpilib.getTeamNumber()
+            useDefaultSystemcoreHostName()
+            debug = project.wpilib.getDebugOrDefault(false)
+
+            artifacts {
+                wpilibJava(getArtifactTypeClass('WPILibJavaArtifact')) {
+                    debugJni = false
+                }
+
+                wpilibStaticFileDeploy(getArtifactTypeClass('FileTreeArtifact')) {
+                    files = project.fileTree('src/main/deploy')
+                    directory = '/home/systemcore/deploy'
+                    deleteOldFiles = false
+                }
+            }
+        }
+    }
+}
+
+def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
+
+wpi.java.runSimWithDebugJni = false
+
+def akitJson = new groovy.json.JsonSlurper().parseText(
+    new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text
+)
+def akitVersion = akitJson.version as String
+
+// Optional override if you ever install a local/snapshot autolog jar:
+// ./gradlew compileJava -PakitAutologCoord=org.littletonrobotics.akit:akit-autolog:27.0.0-beta-1
+def autologCoord = project.findProperty("akitAutologCoord")
+
+dependencies {
+    annotationProcessor wpi.java.deps.wpilibAnnotations()
+
+    if (autologCoord) {
+        annotationProcessor autologCoord
+    }
+
+    implementation wpi.java.deps.wpilib()
+    implementation wpi.java.vendor.java()
+
+    // Pure-Java linear algebra dependency kept from your 2026 build.gradle
+    implementation 'gov.nist.math:jama:1.0.3'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.2'
+
+    systemcoreDebug wpi.java.deps.wpilibJniDebug(wpi.platforms.systemcore)
+    systemcoreDebug wpi.java.vendor.jniDebug(wpi.platforms.systemcore)
+
+    systemcoreRelease wpi.java.deps.wpilibJniRelease(wpi.platforms.systemcore)
+    systemcoreRelease wpi.java.vendor.jniRelease(wpi.platforms.systemcore)
+
+    nativeDebug wpi.java.deps.wpilibJniDebug(wpi.platforms.desktop)
+    nativeDebug wpi.java.vendor.jniDebug(wpi.platforms.desktop)
+    simulationDebug wpi.sim.enableDebug()
+
+    nativeRelease wpi.java.deps.wpilibJniRelease(wpi.platforms.desktop)
+    nativeRelease wpi.java.vendor.jniRelease(wpi.platforms.desktop)
+    simulationRelease wpi.sim.enableRelease()
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
+}
+
+wpi.sim.addGui().defaultEnabled = true
+wpi.sim.addDriverstation()
+
+application.mainClass = ROBOT_MAIN_CLASS
+
+deployArtifact.configureApplication(application)
+wpi.java.configureApplication(application)
+wpi.java.configureTestTasks(test)
+
+jar {
+    from('src') { into 'backup/src' }
+    from('vendordeps') { into 'backup/vendordeps' }
+    from('build.gradle') { into 'backup' }
+}
+
+tasks.withType(JavaCompile) {
+    options.compilerArgs.add '-XDstringConcat=inline'
+}
